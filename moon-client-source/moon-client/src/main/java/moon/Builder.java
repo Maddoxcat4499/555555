@@ -814,7 +814,10 @@ public final class Builder {
         int startI = previewPage * pageSize;
         for (int i = startI; i < Math.min(all.size(), startI + pageSize); i++) {
             BlockPos p = all.get(i);
-            if (p.getSquaredDistance(mc.player.getPos()) > 60 * 60) continue;
+            double dx = p.getX() + 0.5 - mc.player.getX();
+            double dy = p.getY() + 0.5 - mc.player.getY();
+            double dz = p.getZ() + 0.5 - mc.player.getZ();
+            if (dx * dx + dy * dy + dz * dz > 60 * 60) continue;
             mc.world.addParticleClient(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 0, 0, 0);
         }
     }
